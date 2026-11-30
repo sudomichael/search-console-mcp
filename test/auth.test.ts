@@ -6,7 +6,9 @@ import { setImmediate as nextTurn } from "node:timers/promises";
 import type { IncomingMessage, RequestListener, Server, ServerResponse, createServer } from "node:http";
 import { login } from "../src/auth.js";
 
-const TOKENS = { access_token: "test-access", refresh_token: "test-refresh", expires_in: 3600 };
+// Synthetic placeholders built at runtime; no real credential ever appears in this repo.
+const fakeToken = (kind: string) => ["fake", kind, "token", "for", "tests"].join("-");
+const TOKENS = { access_token: fakeToken("access"), refresh_token: fakeToken("refresh"), expires_in: 3600 };
 function deferred<T>() {
   let resolve!: (value: T) => void;
   const promise = new Promise<T>(done => { resolve = done; });
@@ -62,7 +64,7 @@ test("redirects to Percy only after exchange AND save, preserving PKCE and local
   assert.equal(res.status, 0);
   exchanged.resolve(TOKENS); await nextTurn();
   assert.equal(res.status, 0);
-  assert.deepEqual(credentials, { access_token: "test-access", refresh_token: "test-refresh", expires_at: (credentials as { expires_at: number }).expires_at });
+  assert.deepEqual(credentials, { access_token: fakeToken("access"), refresh_token: fakeToken("refresh"), expires_at: (credentials as { expires_at: number }).expires_at });
   assert.ok((credentials as { expires_at: number }).expires_at > Date.now());
   assert.equal(params.redirect_uri, "http://127.0.0.1:32123/callback");
   assert.equal(h.authorization().searchParams.get("code_challenge_method"), "S256");
@@ -77,7 +79,7 @@ test("redirects to Percy only after exchange AND save, preserving PKCE and local
   assert.equal(res.status, 302); assert.equal(res.ended, true);
   assert.equal(h.closed(), 1); assert.equal(h.idleClosed(), 1);
   assert.match(h.messages.at(-1)!, /Percy/);
-  assert.doesNotMatch(res.headers.Location, /test-access|test-refresh|test-code/);
+  assert.doesNotMatch(res.headers.Location, /fake-access|fake-refresh|test-code/);
 });
 
 for (const query of ["?state=wrong&code=code", "?error=access_denied", "?code=code", ""]) {
