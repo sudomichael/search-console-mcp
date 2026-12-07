@@ -10,6 +10,7 @@ One sign-in. 30 seconds. *No Google Cloud project. No API keys. Tokens never lea
 
 [![npm](https://img.shields.io/npm/v/search-console-mcp-server)](https://www.npmjs.com/package/search-console-mcp-server)
 [![license](https://img.shields.io/npm/l/search-console-mcp-server)](./LICENSE)
+[![search-console-mcp MCP server](https://glama.ai/mcp/servers/sudomichael/search-console-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sudomichael/search-console-mcp)
 [![node](https://img.shields.io/node/v/search-console-mcp-server)](https://nodejs.org)
 
 [Docs](https://www.getpercy.io/search-console-mcp) · [npm](https://www.npmjs.com/package/search-console-mcp-server) · [Report an issue](https://github.com/sudomichael/search-console-mcp/issues)
